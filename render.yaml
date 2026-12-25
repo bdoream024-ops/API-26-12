@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: api-proxy
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DEFAULT_MODEL
+        value: claude-opus-5.5
