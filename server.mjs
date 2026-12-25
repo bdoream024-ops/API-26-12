@@ -58,7 +58,7 @@ http.createServer(async (req, res) => {
     if (EXPIRES_AT && Date.now() >= Date.parse(EXPIRES_AT)) return json(res, 403, { error: "Key đã hết hạn" });
     if (req.headers.authorization !== `Bearer ${PROXY_KEY}`) return json(res, 401, { error: "Sai API key" });
 
-    if (req.method === "GET" && path === "/models") return json(res, 200, { object: "list", data: MODELS.map(id => ({ id, object: "model", owned_by: "bansos" })) });
+    if (req.method === "GET" && path === "/models") return json(res, 200, { object: "list", data: MODELS.map(id => ({ id, object: "model", owned_by: "DEVALLTIME" })) });
 
     if (req.method === "POST" && (path === "/chat" || path === "/chat/completions")) {
       const b = await readBody(req);
